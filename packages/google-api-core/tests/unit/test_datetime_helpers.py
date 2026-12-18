@@ -160,6 +160,12 @@ def test_from_rfc3339_w_nanos_raise_exception():
     value = "2009-12-17T12:44:32.123456"
     with pytest.raises(ValueError):
         datetime_helpers.from_rfc3339(value)
+        
+def test_from_rfc3339_trailing_garbage_raise_exception():
+    value = "2009-12-17T12:44:32.123456Z_garbage"
+    with pytest.raises(ValueError):
+        datetime_helpers.from_rfc3339(value)
+
 
 
 def test_to_rfc3339():
@@ -276,6 +282,12 @@ class Test_DateTimeWithNanos(object):
         stamp = "2016-12-20T21:13:47"
         with pytest.raises(ValueError):
             datetime_helpers.DatetimeWithNanoseconds.from_rfc3339(stamp)
+    @staticmethod
+    def test_from_rfc3339_w_trailing_garbage():
+        stamp = "2016-12-20T21:13:47Z_garbage"
+        with pytest.raises(ValueError):
+            datetime_helpers.DatetimeWithNanoseconds.from_rfc3339(stamp)
+
 
     @staticmethod
     def test_from_rfc3339_wo_fraction():
