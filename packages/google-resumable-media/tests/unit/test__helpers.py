@@ -487,6 +487,12 @@ class Test__add_query_parameters(object):
         )
         new_url = _helpers.add_query_parameters(MEDIA_URL, query_params)
         assert new_url == "{}&{}".format(MEDIA_URL, expected)
+    
+    def test_w_blank_valued_qs(self):
+        query_params = {"two": "Two"}
+        MEDIA_URL = "https://googleapis.com" + "?one="
+        new_url = _helpers.add_query_parameters(MEDIA_URL, query_params)
+        assert new_url == "{}&two=Two".format(MEDIA_URL)
 
 
 def test__get_uploaded_checksum_from_headers_error_handling():
